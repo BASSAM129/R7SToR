@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05070d;
+  --surface: #0b0e14;
+  --foreground: #f4f5f7;
+  --muted: #a1a1aa;
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #00e5ff;
+  --accent-2: #2a7bff;
+  --accent-3: #7c3aed;
+  --ring: var(--accent);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    text-rendering: geometricPrecision;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @keyframes r7-line {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+
+  .r7-animated-line {
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--accent),
+      var(--accent-2),
+      var(--accent-3),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: r7-line 2.2s linear infinite;
+  }
+
+  input,
+  textarea,
+  button,
+  select {
+    font: inherit;
+  }
+}
